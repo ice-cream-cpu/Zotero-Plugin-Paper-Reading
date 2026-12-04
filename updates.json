@@ -3,9 +3,9 @@
     "ai-read@lingzy.local": {
       "updates": [
         {
-          "version": "0.6.15",
-          "update_link": "https://raw.githubusercontent.com/ice-cream-cpu/Zotero-Plugin-Paper-Reading/main/release-assets/ice-cream-0.6.15.xpi",
-          "update_hash": "sha256:6e42c4bdc29d01659200c25bc894095072a99b4efbb5c84bf59176b87fac2306",
+          "version": "0.6.16",
+          "update_link": "https://raw.githubusercontent.com/ice-cream-cpu/Zotero-Plugin-Paper-Reading/main/release-assets/ice-cream-0.6.16.xpi",
+          "update_hash": "sha256:bd595e49db9199a3f1c263ebac9b47a3e0be7d6c5bde61614965932f5ba871be",
           "applications": {
             "zotero": {
               "strict_min_version": "9.0",

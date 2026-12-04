@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.6.16 - 2026-12-04
+
+### 简体中文
+
+- 修复 DeepSeek PDF 请求中 `file_data only accepts images` 错误：先通过 Files API 上传完整 PDF，使用文字与图表解析，再通过 `file_id` 引用。
+- 上传使用一小时自动过期；上传、解析状态可见；失败不自动重复解析，不静默替换成少量页面图片。
+- 保持用户选择的 DeepSeek 模型，不再强制切换旧视觉模型。
+- 保留已有会话与配置；其他模型提供方的原有发送格式不变。
+- 更新中英文用户文档、自动更新清单，并新增更新维护说明。
+
+### English
+
+- Fixed DeepSeek's `file_data only accepts images` PDF error by uploading the complete PDF through the Files API with text-and-figure parsing, then referencing `file_id` in chat.
+- Requested one-hour file expiry and exposed upload/parsing progress. Upload failures do not automatically retry paid parsing or silently substitute a small page-image sample.
+- Retained the selected DeepSeek model instead of forcing a legacy vision model.
+- Preserved conversations, settings, and the existing wire formats of other providers.
+- Updated bilingual user guides and the update manifest; added an update and maintenance guide.
+
 ## 0.6.15 - 2026-10-27
 
 ### 简体中文

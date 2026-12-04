@@ -4,9 +4,11 @@
 !README.md
 !README_EN.md
 !CHANGELOG.md
+!UPDATE_MAINTENANCE.md
 !LICENSE.txt
 !updates.json
 !release-assets/
 release-assets/*
 !release-assets/ice-cream-0.6.4.xpi
 !release-assets/ice-cream-0.6.15.xpi
+!release-assets/ice-cream-0.6.16.xpi
