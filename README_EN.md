@@ -1,4 +1,4 @@
-# ice-cream v0.6.16
+# ice-cream v0.6.17
 
 **Language: [简体中文](README.md) | English**
 
@@ -6,9 +6,9 @@ ice-cream is an AI-assisted paper reading plugin for Zotero. It lets you work wi
 
 ## Download
 
-- [Download ice-cream 0.6.16](https://raw.githubusercontent.com/ice-cream-cpu/Zotero-Plugin-Paper-Reading/main/release-assets/ice-cream-0.6.16.xpi)
-- File: `ice-cream-0.6.16.xpi`; size: 440,007 bytes (about 430 KiB)
-- SHA-256: `bd595e49db9199a3f1c263ebac9b47a3e0be7d6c5bde61614965932f5ba871be`
+- [Download ice-cream 0.6.17](https://raw.githubusercontent.com/ice-cream-cpu/Zotero-Plugin-Paper-Reading/main/release-assets/ice-cream-0.6.17.xpi)
+- File: `ice-cream-0.6.17.xpi`; size: 648,417 bytes (about 633 KiB)
+- SHA-256: `5858140af74ffa9aaec2059dfb270a21a967b024999a3efa6ebc338dd0ce626d`
 - Declared Zotero compatibility: `9.0` through `99.0.*`
 - [Update and Maintenance Guide / English](UPDATE_MAINTENANCE.md#english) · [Changelog](CHANGELOG.md)
 
@@ -27,13 +27,12 @@ ice-cream is an AI-assisted paper reading plugin for Zotero. It lets you work wi
 - **Turn navigation**: Jump directly to an earlier question and answer using the conversation's navigation rail.
 - **Remembered model settings**: Provider-specific endpoints, API keys, and models are saved locally and restored when you switch providers.
 
-## Highlights in 0.6.16
+## Highlights in 0.6.17
 
-- Fixed DeepSeek PDF requests failing with `file_data only accepts images`.
-- Complete original PDFs now use DeepSeek's Files API, text-and-figure parsing, and file-ID references in chat.
-- Upload, parsing, and response-waiting stages are displayed separately. Visual follow-ups no longer silently switch to a legacy model.
-- Uploaded files request a one-hour expiry. Upload/parsing errors are reported instead of silently substituting a small page-image sample.
-- Existing conversations, API settings, other providers' transports, artwork, equation rendering, and turn navigation are preserved.
+- **Page range** selects a chapter by physical PDF pages or printed page numbers without modifying the original.
+- Fixed image requests for Qwen4-Max and enabled direct PDF input. DeepSeek uses the Files API for PDF parsing.
+- Failed requests can retry with a different format. The reply shows which method and pages worked.
+- Shorter instructions and deduplicated excerpts retain conversation history, citations and math formatting.
 
 ## Distinctive Capabilities
 
@@ -43,7 +42,7 @@ After you click `Use Selection`, the papers become part of the current conversat
 
 ### Automatic PDF and Page-Image Fallback
 
-For original-PDF-capable endpoints, ice-cream uses the corresponding file transport. DeepSeek uploads complete PDFs, requests text-and-figure parsing, and references file IDs; some Qwen models use relevant page images directly. Recognized unsupported-PDF errors can trigger a page-image retry. DeepSeek upload/parsing failures are reported directly rather than silently replaced with a small image sample.
+With **Use Selection** and **PDF** enabled, ice-cream tries the whole PDF, a PDF excerpt, text plus all page images, all images alone, then selected images. It stops at the first success. A range-only choice restricts every step. Without a range, the plugin selects relevant pages for the excerpt steps. Disabling **Full text** excludes extracted text.
 
 ### Retrieval Designed for Figures, Tables, and Equations
 
@@ -55,7 +54,7 @@ When you ask about “Table 3,” “Figure 9,” “Equation (38),” or a name
 2. Open Zotero and go to **Tools → Plugins**.
 3. Click the gear button in the upper-right corner of the Add-ons Manager.
 4. Choose **Install Add-on From File**.
-5. Select `ice-cream-0.6.16.xpi`, confirm the installation, and restart Zotero.
+5. Select `ice-cream-0.6.17.xpi`, confirm the installation, and restart Zotero.
 
 After installation, the **ice-cream image icon** appears in the lower-right corner of the Zotero main window. Click it to open the assistant, or use **Tools → ice-cream**. The launcher does not occupy the PDF reader's highlighting or annotation toolbar.
 
@@ -107,7 +106,11 @@ Clicking `Clear` ends the current conversation, deletes its local conversation r
 - **PDF**: Attaches original PDFs or compatible rendered page images to the next question armed with `Use Selection`. Later questions with figure/table/equation keywords can also send relevant page images without uploading the entire PDF again.
 - **Context characters**: Controls the maximum extracted-text budget for a request. A larger value generally covers more material but uses more model context.
 
-A single request can attach up to 8 original PDFs. Each file can be up to 64 MB, with a combined limit of 120 MB. Unattached files are reported; extracted-text availability depends on Full text and local extraction. Page images are selected for the question rather than automatically covering every page. See the [update and maintenance guide](UPDATE_MAINTENANCE.md#english).
+Enable **Page range** and enter **From** and **To**, inclusive. Physical page 1 is the first page of the PDF, including the cover. For printed numbering, check **Printed pages** and enter a matching pair. If printed page 1 is PDF page 13, selecting 30 to 40 sends PDF pages 42 to 52.
+
+**To send only a chapter**, leave **Try whole paper first** off. This restricts new text excerpts, PDF pages and images. Turning it on permits the entire paper, including all-page image retries. The range applies to every selected PDF. Use physical numbers or attach papers separately if numbering restarts or offsets differ.
+
+The number of pages that fit also depends on provider, request size and context limits. Retries may incur additional charges. See the [update and maintenance guide](UPDATE_MAINTENANCE.md#english).
 
 ## Conversation History
 

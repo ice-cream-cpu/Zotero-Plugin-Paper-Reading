@@ -1,4 +1,4 @@
-# ice-cream v0.6.16
+# ice-cream v0.6.17
 
 **语言：简体中文 | [English](README_EN.md)**
 
@@ -6,9 +6,9 @@ ice-cream 是一款面向 Zotero 的论文阅读助手。它可以把当前论�
 
 ## 下载
 
-- [下载最新版 ice-cream 0.6.16](https://raw.githubusercontent.com/ice-cream-cpu/Zotero-Plugin-Paper-Reading/main/release-assets/ice-cream-0.6.16.xpi)
-- 文件名：`ice-cream-0.6.16.xpi`，大小：440,007 字节（约 430 KiB）
-- SHA-256：`bd595e49db9199a3f1c263ebac9b47a3e0be7d6c5bde61614965932f5ba871be`
+- [下载最新版 ice-cream 0.6.17](https://raw.githubusercontent.com/ice-cream-cpu/Zotero-Plugin-Paper-Reading/main/release-assets/ice-cream-0.6.17.xpi)
+- 文件名：`ice-cream-0.6.17.xpi`，大小：648,417 字节（约 633 KiB）
+- SHA-256：`5858140af74ffa9aaec2059dfb270a21a967b024999a3efa6ebc338dd0ce626d`
 - 声明的 Zotero 兼容范围：`9.0` 至 `99.0.*`
 - [更新维护说明](UPDATE_MAINTENANCE.md) · [版本记录](CHANGELOG.md)
 
@@ -27,13 +27,12 @@ ice-cream 是一款面向 Zotero 的论文阅读助手。它可以把当前论�
 - **每轮快速导航**：通过对话侧边的提问导航直接定位某一轮问答。
 - **模型配置记忆**：自动保存各提供方的网址、密钥和模型，切换 Provider 时恢复对应配置。
 
-## 0.6.16 更新亮点
+## 0.6.17 更新亮点
 
-- 修复 DeepSeek 附带 PDF 时出现 `file_data only accepts images` 的错误。
-- 完整 PDF 改经 DeepSeek 官方文件接口上传，解析文字与图表后引用文件 ID 提问。
-- 上传、解析和等待回复的处理阶段分别显示；图表追问不再擅自切换到旧版视觉模型。
-- 上传文件设置一小时自动过期；文件上传或解析失败会明确提示，不偷偷降级为少量页面图片。
-- 保留原有会话、API 配置、其他提供方的发送方式，以及已有的图标、公式排版和问答导航功能。
+- 新增 **Page range**，可按 PDF 物理页码或正文印刷页码指定章节，保留原始 PDF 不变。
+- 修复 Qwen4-Max 图片参数错误，支持直接发送 PDF；DeepSeek 通过文件接口解析并引用 PDF。
+- 请求失败时分步尝试其他发送方式。回复下方显示实际使用的方式和页码。
+- 精简重复提示和重叠正文，保留对话历史、引用与公式排版要求。
 
 ## 独特能力
 
@@ -43,7 +42,7 @@ ice-cream 是一款面向 Zotero 的论文阅读助手。它可以把当前论�
 
 ### 原始 PDF 与页面图像自动切换
 
-对于支持原始 PDF 的接口，插件优先采用相应的文件发送方式。DeepSeek 使用“完整文件上传、文字与图表解析、文件 ID 引用”；部分 Qwen 模型直接使用相关页面图像。若请求错误被识别为“不支持 PDF”，插件可改用相关页面图像重试。DeepSeek 的文件上传或解析失败会直接提示，不会自动替换为少量截图。
+点击 **Use Selection** 并启用 **PDF** 后，插件依次尝试：整篇 PDF → 指定范围 PDF → 正文和全部页面图像 → 仅全部页面图像 → 指定页图像。成功即停止。若仅允许指定范围，所有步骤都遵守该范围；未指定时，插件会为选页步骤自动检索相关页。关闭 **Full text** 会跳过附带提取正文的步骤。
 
 ### 面向图表公式的页面检索
 
@@ -55,7 +54,7 @@ ice-cream 是一款面向 Zotero 的论文阅读助手。它可以把当前论�
 2. 打开 Zotero，进入 **工具 → 插件**。
 3. 点击插件管理器右上角的齿轮按钮。
 4. 选择 **Install Add-on From File / 从文件安装插件**。
-5. 选择下载的 `ice-cream-0.6.16.xpi`，确认安装并重启 Zotero。
+5. 选择下载的 `ice-cream-0.6.17.xpi`，确认安装并重启 Zotero。
 
 安装完成后，Zotero 主窗口右下角会显示 **ice-cream 图片图标**。点击即可打开助手，也可以通过 **工具 → ice-cream** 打开。该入口不占用 PDF 阅读器的高亮或批注工具栏。
 
@@ -107,7 +106,11 @@ Provider、Endpoint、密钥和模型配置会在本地记忆。切换提供方�
 - **PDF**：在当前已启用 `Use Selection` 的提问中附带原始 PDF 或兼容的页面图像；后续涉及图表、公式等关键词的追问，也可按需发送相关页面图片，不重复上传整个 PDF。
 - **Context characters**：控制请求中提取文本的最大字符预算；数值越大，覆盖内容通常越多，同时也会使用更多模型上下文。
 
-单次请求最多附带 8 个原始 PDF，每个文件不超过 64 MB，合计不超过 120 MB。不能附带的文件会显示提示；是否有提取文本可用取决于 Full text 选项和本地提取结果。页面图片是按问题筛选的相关页，不代表默认发送每一页。详见[更新维护说明](UPDATE_MAINTENANCE.md)。
+勾选 **Page range**，在 **From** 和 **To** 输入起止页，包含首尾两页。默认从 PDF 第一张（包括封面）算起。若按正文页码选择，请勾选 **Printed pages**，填入一对对应页码。例如正文第 1 页是 PDF 第 13 页，输入 30 到 40 就会发送 PDF 第 42 到 52 页。
+
+**只发指定章节**：保持 **Try whole paper first** 关闭。新附带的正文、PDF 和页面图像都会限制在该范围内。勾选它则允许先发送整篇，后续图片重试也可能包含全部页面。多篇论文共用同一范围；页码对应关系不同或正文重新编号时，请分别选取或使用物理页码。
+
+可发送页数还取决于提供方、请求体大小和模型上下文。多次尝试可能产生额外费用，详见[更新维护说明](UPDATE_MAINTENANCE.md)。
 
 ## 历史会话
 

@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.6.17 - 2026-12-22
+
+### 简体中文
+
+- 新增 **Page range**，可按 PDF 物理页码或正文印刷页码指定章节，保留原始 PDF 不变。
+- 修复 Qwen4-Max 图片参数错误，支持直接发送 PDF；DeepSeek 通过文件接口解析并引用 PDF。
+- 请求失败时分步尝试其他发送方式。回复下方显示实际使用的方式和页码。
+- 精简重复提示和重叠正文，保留对话历史、引用与公式排版要求。
+
+### English
+
+- **Page range** selects a chapter by physical PDF pages or printed page numbers without modifying the original.
+- Fixed image requests for Qwen4-Max and enabled direct PDF input. DeepSeek uses the Files API for PDF parsing.
+- Failed requests can retry with a different format. The reply shows which method and pages worked.
+- Shorter instructions and deduplicated excerpts retain conversation history, citations and math formatting.
+
 ## 0.6.16 - 2026-12-04
 
 ### 简体中文
